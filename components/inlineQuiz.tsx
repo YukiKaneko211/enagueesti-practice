@@ -69,7 +69,7 @@ export default function InlineQuiz({
               if (status !== 'none') setStatus('none');
             }}
             placeholder={placeholder}
-            className={`mx-1 w-40 ${bgClass} border-t-0 border-x-0 border-b-2 border-gray-400 focus:border-blue-500 focus:ring-0 px-1 py-0 text-center outline-none transition-all duration-300 rounded-t-sm`}
+            className={`mx-1 w-60 ${bgClass} border-t-0 border-x-0 border-b-2 border-gray-400 focus:border-blue-500 focus:ring-0 px-1 py-0 text-center outline-none transition-all duration-300 rounded-t-sm`}
           />
           <button type="submit" className="hidden">Submit</button>
         </form>
@@ -87,7 +87,7 @@ export default function InlineQuiz({
       {status !== 'none' && (
         <div className="mt-2 ml-1">
           <p className="text-sm text-green-700 font-medium bg-green-50 px-1">
-            Answer: {correctAnswers[0]}
+            Answer: {correctAnswers.join(' / ')}
             {/* 3. これでエラーなく表示されます */}
             {nominative && (
               <span className="ml-2 italic">
