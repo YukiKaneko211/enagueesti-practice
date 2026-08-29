@@ -1,5 +1,7 @@
 # 🇪🇪 Enagu Eesti Practice
 
+<img height="400" alt="image" src="https://github.com/user-attachments/assets/30997de5-be49-48e4-ad14-f203db8870b5" />
+
 ## 📖 Overview
 **Enagu Eesti Practice** is a web-based vocabulary practice application based on *"E nagu Eesti"*, a textbook for learning Estonian.
 
