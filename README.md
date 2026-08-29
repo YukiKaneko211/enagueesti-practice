@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🇪🇪 Enagu Eesti Practice
 
-## Getting Started
+## 📖 Overview
+**Enagu Eesti Practice** is a web-based vocabulary practice application based on *"E nagu Eesti"*, a textbook for learning Estonian.
 
-First, run the development server:
+I developed this application to solve real challenges I faced while studying Estonian, featuring interactive fill-in-the-blank quizzes and instant text-to-speech (TTS) audio playback.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+The app is currently deployed as **[a live-beta version on Netlify](https://enagu-eesti-practice.netlify.app/)** and has been introduced to my side project, **[JPEE+](https://jpee-plus.com/)**, an Estonia-based Japan-Europe community.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ✨ Key Highlights & Technical Implementations
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Maintainable Content Management via Google Spreadsheets
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Quiz datasets are managed in [Google Spreadsheets](https://docs.google.com/spreadsheets/d/1-P9bCR6tnbnMdmUhlzL_zxk5GGf5BFbGnfoziJpxh1o/edit?usp=sharing) using a standardized format rather than being hardcoded into the app's codebase.
+- CSV data is dynamically extracted from the spreadsheets and parsed by React components (e.g., `QuizLayout.tsx`), with questions randomized on every page load.
+- This separation of content and code allows me to maintain quiz content without modifying the code or redeploying the app. It also enables non-engineers to easily join the project as quiz creators in the future.
 
-## Learn More
+### Audio-Assisted Learning via External TTS API Integration
 
-To learn more about Next.js, take a look at the following resources:
+- Addressed a crucial language-learning pain point: *"Audio pronunciation is essential for long-term memory retention."*
+- By using the Estonian Text-to-Speech API provided by **[Neurokõne](https://neurokone.ee/)** (`https://api.tartunlp.ai/text-to-speech/v2`), learners can listen to the answer sentence spoken in Estonian after ansering the quiz (`InlineQuiz.tsx`).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Rapid Agile Development Powered by Generative AI
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- To focus on fast feature validation and agile execution, I avoided writing PRD documentation or creating precise UI designs upfront. Instead, feature specifications and a minimal UI were implemented quickly through collaboration with AIs.
+- This repository contains some experimental components that are not used in the live deployment. Prioritizing the rapid release of a live-beta app, code cleanup and refactoring were intentionally deferred. *(No sensitive data, API keys, or secrets are included.)*
 
-## Deploy on Vercel
+### Architectural Choice of Next.js for Scalability
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Although the current public release functions as a lightweight client-side app, **Next.js** was deliberately chosen to prepare for future **backend integration with Supabase (BaaS)** and personalized learning features:
+    - **User Authentication**: Secure login and personal profile management.
+    - **Personalized Wordbook**: Saving quizzes to personalized lists and tracking individual learning progress in a database.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+> [!NOTE]
+> **Local Progress Note:** Supabase authentication and Wordbook database features have been tested in the local development environment but were omitted from the V1 public release to prioritize immediate delivery.
